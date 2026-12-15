@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e7634d9b0aeb7b49ca9629aae5a6dc4e679bab64252b1f2b9a009126a14ab0cc",
-      "source": {
-        "revision": "dc40ab0115e73176f3ca632976ce2d06a1a58963",
-        "path": "README.md",
-        "sha256": "aaca3b7f40064965c8dd9cea5fb94e41dae5c21b60fcd9be44b6521c0a88743b",
-        "authors": [
-          "András Hajnal",
-          "Endre Szemerédi",
-          "Paul Erdős"
-        ],
-        "locator": "PDF page 16 (folio 16 in the scan), opening of the last paragraph of Section VII, immediately before Section VIII.",
-        "prior_credit": "Erdős published this question of Hajnal, Szemerédi and Erdős in 1981. Plasma AI later proved the equivalent countable-colorability criterion, giving an affirmative answer. Claude Opus 5.5 in Claude Code wrote the complete argument and the prose blueprint and led the Lean formalization under human direction. GPT-6 Astra in Codex contributed proof steps and checked and revised the argument. The project lead checked the formal statements."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be any simple graph with chromatic number at least $\\aleph_1$. Prove that for every real number $c$ there exist a positive integer $m$ and a subgraph $H$ of $G$ with exactly $m$ vertices such that making $H$ bipartite requires deleting strictly more than $cm$ of its edges.",
@@ -37,7 +23,45 @@
           "title": "Erdős 第 111 问的有限子图二分化删边密度下界",
           "value": "每个有限见证都表明，给定的线性预算对这个子图的二分化不够。命题保留了 1981 年原问的量词次序。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空子图不满足 0 < 0。负预算由单顶点子图见证。零预算要求见证含奇圈。预算恰等于删边最小值时不能作为见证。非整数非负预算按下取整解释。",
+        "correspondence": {
+          "conclusion": "每个 c 都有一个恰含 m 个顶点的有限子图 H，其中 m > 0，H 的最小二分化删边数严格超过 c m。",
+          "correspondence": "双语冻结题面分别在第 5 和 31 行给出题意。Target.lean 第 12–18 行定义数量，第 20–23 行保持图、门槛、预算、有限见证和严格比较的顺序。原刊以省去 c m 条边表述预算，冻结假设将非负预算解释为至多 ⌊c m⌋ 条边。",
+          "definitions": "色数是合法顶点着色所需的最小基数。二分化删边数是从有限子图的边集中删边、保留全部顶点而得到二分图所需的最少边数。",
+          "hypotheses": "任意简单图 G，色数至少 ℵ₁。预算系数 c 遍历实数。",
+          "reviewer": "site-review-AgUzbAFOSUbXtAaUJjOAAELxYn_kxKSm7ODiDk7ujHM",
+          "scope": "原刊第 VII 节末段首问。随后以 On the other hand 起首的 m^(1+ε) 构造猜想另有陈述。4B0A 要求色数恰为 ℵ₁ 下的全序列发散。",
+          "source_statement": "Another problem of Hajnal, Szemerédi and myself states: Let 𝒢 have chromatic number ≥ ℵ₁. Prove that for every c there is a finite m so that 𝒢 has a subgraph of m vertices which can not be made bipartite by the omission of cm edges."
+        },
+        "dependencies": "冻结目标只导入 Mathlib。来源证明来自 Plasma AI 的固定 Solution.lean 第 21–27 行及 Blueprint 第 1–6 节。前者与冻结定义的对应可在 Challenge.lean 第 42–56 行和 Erdos111/Statement.lean 第 24–38 行复核。",
+        "domains": "顶点类型 Type u 任意，G 是无向简单图，H 为普通有限子图。m 和删边最小值是自然数，比较时嵌入实数，c 是任意实数。",
+        "evidence": {
+          "audit_sha256": "2d509b845f529929fed0ec8974fa17a466c0558d3cb08c59fbd5b903087f3c22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a0b296967777a4e71260d86abef054adbe4ff0f6d48236f0afb123ef3b18b85f"
+        },
+        "nonvacuity": "ℵ₁ 个顶点的完全图满足假设且具有任意大的有限完全子图。每个有限子图删去全部边即可二分，因此最小值确有可行对象。",
+        "preparer": "site-publication-dc40ab0115e73176f3ca632976ce2d06a1a58963",
+        "reviewer": "site-review-AgUzbAFOSUbXtAaUJjOAAELxYn_kxKSm7ODiDk7ujHM",
+        "source_sha256": "aaca3b7f40064965c8dd9cea5fb94e41dae5c21b60fcd9be44b6521c0a88743b",
+        "target_digest": "e7634d9b0aeb7b49ca9629aae5a6dc4e679bab64252b1f2b9a009126a14ab0cc"
+      },
+      "source": {
+        "authors": [
+          "András Hajnal",
+          "Endre Szemerédi",
+          "Paul Erdős"
+        ],
+        "locator": "PDF page 16 (folio 16 in the scan), opening of the last paragraph of Section VII, immediately before Section VIII.",
+        "path": "README.md",
+        "prior_credit": "Erdős published this question of Hajnal, Szemerédi and Erdős in 1981. Plasma AI later proved the equivalent countable-colorability criterion, giving an affirmative answer. Claude Opus 5.5 in Claude Code wrote the complete argument and the prose blueprint and led the Lean formalization under human direction. GPT-6 Astra in Codex contributed proof steps and checked and revised the argument. The project lead checked the formal statements.",
+        "revision": "dc40ab0115e73176f3ca632976ce2d06a1a58963",
+        "sha256": "aaca3b7f40064965c8dd9cea5fb94e41dae5c21b60fcd9be44b6521c0a88743b"
+      },
+      "state": "ready",
+      "target_digest": "e7634d9b0aeb7b49ca9629aae5a6dc4e679bab64252b1f2b9a009126a14ab0cc"
     }
   }
 }
