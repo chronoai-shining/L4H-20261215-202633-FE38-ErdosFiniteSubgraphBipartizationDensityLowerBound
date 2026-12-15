@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "χ(G) = ℵ₁ 和 χ(G) > ℵ₁ 都适用。允许用自然数着色即 χ(G) ≤ ℵ₀。",
+      "clause": "chromatic-threshold-en",
+      "conclusion": "固定任意满足前件的图后，对每个预算寻找有限见证。",
+      "definitions": "Target.lean 第 17–18 行对容许合法着色的色型基数取下确界。用各顶点自身作颜色可知候选非空。",
+      "dependencies": "Mathlib 的 SimpleGraph.Coloring 和 Cardinal。若有自然数着色，可用 ULift 把颜色放回 V 的宇宙层级，得到 χ(G) ≤ ℵ₀。固定上游 Reduction.lean 第 255–262 行给出这一上界的构造。",
+      "hypotheses": "χ(G) ≥ ℵ₁。原刊的 ≥、英文 at least、中文「至少」和 Lean 的 ℵ₁ ≤ χ(G) 一致。",
+      "nonvacuity": "ℵ₁ 个顶点上的完全图满足假设，因为每个颜色至多用于一个顶点。",
+      "quantifiers": "对任意顶点类型 V 及其任意简单图 G，色数门槛是蕴含的前件。",
+      "scope_and_credit": "Hajnal、Szemerédi、Erdős 的 1981 年首问覆盖至少第一不可数色数。已准入的 4B0A 采用恰等于 ℵ₁ 的假设，并要求全序列极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "χ(G) = ℵ₁ 和 χ(G) > ℵ₁ 都适用。允许用自然数着色即 χ(G) ≤ ℵ₀。",
+      "clause": "chromatic-threshold-zh",
+      "conclusion": "固定任意满足前件的图后，对每个预算寻找有限见证。",
+      "definitions": "Target.lean 第 17–18 行对容许合法着色的色型基数取下确界。用各顶点自身作颜色可知候选非空。",
+      "dependencies": "Mathlib 的 SimpleGraph.Coloring 和 Cardinal。若有自然数着色，可用 ULift 把颜色放回 V 的宇宙层级，得到 χ(G) ≤ ℵ₀。固定上游 Reduction.lean 第 255–262 行给出这一上界的构造。",
+      "hypotheses": "χ(G) ≥ ℵ₁。原刊的 ≥、英文 at least、中文「至少」和 Lean 的 ℵ₁ ≤ χ(G) 一致。",
+      "nonvacuity": "ℵ₁ 个顶点上的完全图满足假设，因为每个颜色至多用于一个顶点。",
+      "quantifiers": "对任意顶点类型 V 及其任意简单图 G，色数门槛是蕴含的前件。",
+      "scope_and_credit": "Hajnal、Szemerédi、Erdős 的 1981 年首问覆盖至少第一不可数色数。已准入的 4B0A 采用恰等于 ℵ₁ 的假设，并要求全序列极限。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c < 0 时可选单顶点子图，因为删边数是零而 c < 0。c = 0 时见证须非二分，可用 G 中的有限奇圈。",
+      "clause": "real-budget-en",
+      "conclusion": "对每个给定 c 都存在突破其线性预算的有限见证。",
+      "definitions": "删边预算为同一个实数 c 乘以该子图的顶点数 m。",
+      "dependencies": "固定 Solution.lean 第 23–26 行在任意同一实数 C 上陈述普遍有限子图预算。Mathlib 将自然数顶点数嵌入实数后与 C 相乘。",
+      "hypotheses": "对 c 无符号和整性限制。",
+      "nonvacuity": "色数条件保证顶点存在，图也不能为二分图。任意大的正实数预算都在量词范围内。",
+      "quantifiers": "先固定 G，再任取实数 c，随后选择 m 和 H。",
+      "scope_and_credit": "原刊明确把 c 的全称量词放在有限 m 的存在量词之前。Plasma AI 的可数着色判据保留实数预算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c < 0 时可选单顶点子图，因为删边数是零而 c < 0。c = 0 时见证须非二分，可用 G 中的有限奇圈。",
+      "clause": "real-budget-zh",
+      "conclusion": "对每个给定 c 都存在突破其线性预算的有限见证。",
+      "definitions": "删边预算为同一个实数 c 乘以该子图的顶点数 m。",
+      "dependencies": "固定 Solution.lean 第 23–26 行在任意同一实数 C 上陈述普遍有限子图预算。Mathlib 将自然数顶点数嵌入实数后与 C 相乘。",
+      "hypotheses": "对 c 无符号和整性限制。",
+      "nonvacuity": "色数条件保证顶点存在，图也不能为二分图。任意大的正实数预算都在量词范围内。",
+      "quantifiers": "先固定 G，再任取实数 c，随后选择 m 和 H。",
+      "scope_and_credit": "原刊明确把 c 的全称量词放在有限 m 的存在量词之前。Plasma AI 的可数着色判据保留实数预算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零顶点子图的删边数为零，预算也是零，无法满足严格式。有限性条件防止用无限集合的 ncard 充当有限见证。",
+      "clause": "positive-finite-witness-en",
+      "conclusion": "给出一个恰有 m 个顶点的有限子图见证。",
+      "definitions": "G.Subgraph 是普通子图。H.verts.Finite 明确有限性，H.verts.ncard = m 给出确切顶点数。",
+      "dependencies": "Mathlib 的 SimpleGraph.Subgraph、Set.Finite 和 Set.ncard。固定 Challenge.lean 第 42–56 行及 Erdos111/Bridge.lean 第 40–71 行说明同一子图对象与删边代价。",
+      "hypotheses": "m 为正整数。H 可带孤立点，二分化时保留 H 的全部顶点。",
+      "nonvacuity": "见证来自固定图 G。对任意有限 H，删去全部现有边总能得到二分图，因此它的删边最小值存在。",
+      "quantifiers": "在 G 和 c 固定后，存在自然数 m 及该 G 的一个子图 H。",
+      "scope_and_credit": "1981 年首问要求某个有限 m 的子图。固定上游的全序列结果另经可数删除及打包推导。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零顶点子图的删边数为零，预算也是零，无法满足严格式。有限性条件防止用无限集合的 ncard 充当有限见证。",
+      "clause": "positive-finite-witness-zh",
+      "conclusion": "给出一个恰有 m 个顶点的有限子图见证。",
+      "definitions": "G.Subgraph 是普通子图。H.verts.Finite 明确有限性，H.verts.ncard = m 给出确切顶点数。",
+      "dependencies": "Mathlib 的 SimpleGraph.Subgraph、Set.Finite 和 Set.ncard。固定 Challenge.lean 第 42–56 行及 Erdos111/Bridge.lean 第 40–71 行说明同一子图对象与删边代价。",
+      "hypotheses": "m 为正整数。H 可带孤立点，二分化时保留 H 的全部顶点。",
+      "nonvacuity": "见证来自固定图 G。对任意有限 H，删去全部现有边总能得到二分图，因此它的删边最小值存在。",
+      "quantifiers": "在 G 和 c 固定后，存在自然数 m 及该 G 的一个子图 H。",
+      "scope_and_credit": "1981 年首问要求某个有限 m 的子图。固定上游的全序列结果另经可数删除及打包推导。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 c m 为非负整数，等于预算即足够时不构成见证。若 c m 为非负非整数，至多删除其下取整个数的边。",
+      "clause": "strict-deletion-bound-en",
+      "conclusion": "二分化删边最小值严格大于 c m，即任意预算内删法均失败。",
+      "definitions": "Target.lean 第 12–14 行在 H.edgeSet 的子集 D 上取可行 D.ncard 的最小值，将该自然数强制转换为实数后比较。",
+      "dependencies": "Mathlib 的 Set.ncard、自然数 sInf、SimpleGraph.Subgraph.deleteEdges 和 IsBipartite。固定 Challenge.lean 第 44–45 行与目标的定义右端一致。",
+      "hypotheses": "可删边限于 H 的现有边，删边后通过 IsBipartite 判断二分性。",
+      "nonvacuity": "有限 H 的边集有限且可全部删除，故定义比较实际达到的最小删边数。空图的零成本不会满足严格式。",
+      "quantifiers": "对已选定的 H，所有能使它二分的删边集合的大小都严格超过给定预算。",
+      "scope_and_credit": "固定 Solution.lean 的 ≤ 预算前件取否定得到严格 >。固定 Blueprint 第 1 节和第 6 节给出同一判据书面证明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 c m 为非负整数，等于预算即足够时不构成见证。若 c m 为非负非整数，至多删除其下取整个数的边。",
+      "clause": "strict-deletion-bound-zh",
+      "conclusion": "二分化删边最小值严格大于 c m，即任意预算内删法均失败。",
+      "definitions": "Target.lean 第 12–14 行在 H.edgeSet 的子集 D 上取可行 D.ncard 的最小值，将该自然数强制转换为实数后比较。",
+      "dependencies": "Mathlib 的 Set.ncard、自然数 sInf、SimpleGraph.Subgraph.deleteEdges 和 IsBipartite。固定 Challenge.lean 第 44–45 行与目标的定义右端一致。",
+      "hypotheses": "可删边限于 H 的现有边，删边后通过 IsBipartite 判断二分性。",
+      "nonvacuity": "有限 H 的边集有限且可全部删除，故定义比较实际达到的最小删边数。空图的零成本不会满足严格式。",
+      "quantifiers": "对已选定的 H，所有能使它二分的删边集合的大小都严格超过给定预算。",
+      "scope_and_credit": "固定 Solution.lean 的 ≤ 预算前件取否定得到严格 >。固定 Blueprint 第 1 节和第 6 节给出同一判据书面证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a0b296967777a4e71260d86abef054adbe4ff0f6d48236f0afb123ef3b18b85f",
+  "repository": "lean4human/L4H-20261215-202633-FE38-ErdosFiniteSubgraphBipartizationDensityLowerBound",
+  "reviewer_operation": "site-review-AgUzbAFOSUbXtAaUJjOAAELxYn_kxKSm7ODiDk7ujHM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "设 b(H) 是有限 H 的最小二分化删边数。该命题的否定给出某个色数至少 ℵ₁ 的 G 和单个实数 c，使所有正有限子图 H 都满足 b(H) ≤ c|V(H)|。空子图的预算和代价均为零，故同一上界扩展到全部有限 H。固定上游 Erdos111.countably_colorable_of_linear 于是给出自然数着色，从而 χ(G) ≤ ℵ₀，矛盾。反过来，若每个固定预算都有严格超预算的有限见证，就肯定回答原刊的首问。若命题被否证，否证中的同一个 c 对所有这些 H 都足够，便否定原刊首问。",
+  "source_digest": "aaca3b7f40064965c8dd9cea5fb94e41dae5c21b60fcd9be44b6521c0a88743b",
+  "target_id": "proposition"
+}
