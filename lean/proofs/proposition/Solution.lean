@@ -3,9 +3,9 @@ import Erdos111.FinalAssembly
 
 open scoped Cardinal
 
-universe u
+universe u_1
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+theorem wishpool_solution : wishpool_target_prop.{u_1} := by
   classical
   intro V G hchromatic c
   by_contra! hfinite
@@ -22,9 +22,9 @@ theorem wishpool_solution : wishpool_target_prop.{u} := by
       simp [hzero, hcard]
     · exact hfinite H.verts.ncard (Nat.pos_of_ne_zero hcard) H hH rfl
   obtain ⟨coloring⟩ := Erdos111.countably_colorable_of_linear_proved G c hbound
-  let lifted : G.Coloring (ULift.{u} ℕ) :=
+  let lifted : G.Coloring (ULift.{u_1} ℕ) :=
     SimpleGraph.Coloring.mk (fun v => ULift.up (coloring v))
       (fun hAdj hEq => coloring.valid hAdj (congrArg ULift.down hEq))
   have hcard : erdos111ChromaticCardinal G ≤ ℵ₀ :=
-    csInf_le' ⟨ULift.{u} ℕ, by simp, ⟨lifted⟩⟩
+    csInf_le' ⟨ULift.{u_1} ℕ, by simp, ⟨lifted⟩⟩
   exact (not_lt_of_ge (hchromatic.trans hcard)) Cardinal.aleph0_lt_aleph_one
