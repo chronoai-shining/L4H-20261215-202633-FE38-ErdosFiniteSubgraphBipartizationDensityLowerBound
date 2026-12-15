@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-202633-FE38-ErdosFiniteSubgraphBipartizationDensityLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e7634d9b0aeb7b49ca9629aae5a6dc4e679bab64252b1f2b9a009126a14ab0cc",
+      "source": {
+        "revision": "95cb91a347389156fab5252e66f3898a2e4da408",
+        "path": "README.md",
+        "sha256": "68d892ed812dd6b762cde9f86d620c9be7b68ecb7ff2c85c092949fd18f20e77",
+        "authors": [
+          "András Hajnal",
+          "Endre Szemerédi",
+          "Paul Erdős"
+        ],
+        "locator": "PDF page 16 (folio 16 in the scan), opening of the last paragraph of Section VII, immediately before Section VIII.",
+        "prior_credit": "Erdős published this question of Hajnal, Szemerédi and Erdős in 1981. Plasma AI later proved the equivalent countable-colorability criterion, giving an affirmative answer. Claude Opus 5.5 in Claude Code wrote the complete argument and the prose blueprint and led the Lean formalization under human direction. GPT-6 Astra in Codex contributed proof steps and checked and revised the argument. The project lead checked the formal statements."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any simple graph with chromatic number at least $\\aleph_1$. Prove that for every real number $c$ there exist a positive integer $m$ and a subgraph $H$ of $G$ with exactly $m$ vertices such that making $H$ bipartite requires deleting strictly more than $cm$ of its edges.",
+          "title": "Erdős Problem 111 on finite subgraphs exceeding every linear edge-deletion budget",
+          "value": "Each finite witness certifies that one prescribed linear budget is insufficient for a graph of uncountable chromatic number. The proposition records the quantifier order in the 1981 question."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意色数至少为 $\\aleph_1$ 的简单图。证明对每个实数 $c$，存在正整数 $m$ 和 $G$ 的一个恰有 $m$ 个顶点的子图 $H$，使得要把 $H$ 变成二分图，必须删去严格多于 $cm$ 条边。",
+          "title": "Erdős 第 111 问的有限子图二分化删边密度下界",
+          "value": "每个有限见证都表明，给定的线性预算对这个子图的二分化不够。命题保留了 1981 年原问的量词次序。"
+        }
+      }
+    }
+  }
 }
